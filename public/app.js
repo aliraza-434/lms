@@ -1,0 +1,61 @@
+const apiBase = '/api';
+
+document.getElementById('btn-show-login').addEventListener('click', ()=>{
+  show('login');
+});
+document.getElementById('btn-show-register').addEventListener('click', ()=>{
+  show('register');
+});
+
+function show(which){
+  document.getElementById('login-form').classList.toggle('hidden', which!=='login');
+  document.getElementById('register-form').classList.toggle('hidden', which!=='register');
+}
+
+// register
+document.getElementById('reg-submit').addEventListener('click', async ()=>{
+  const name = document.getElementById('reg-name').value;
+  const email = document.getElementById('reg-email').value;
+  const password = document.getElementById('reg-password').value;
+  const role = document.getElementById('reg-role').value;
+  const res = await fetch(`${apiBase}/auth/register`, {
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name,email,password,role})
+  });
+  const data = await res.json();
+  document.getElementById('reg-msg').textContent = data.error ? `Error: ${data.error}` : 'Registered! You are logged in.';
+  if(data.token) localStorage.setItem('token', data.token);
+  loadCourses();
+});
+
+// login
+document.getElementById('login-submit').addEventListener('click', async ()=>{
+  const email = document.getElementById('login-email').value;
+  const password = document.getElementById('login-password').value;
+  const res = await fetch(`${apiBase}/auth/login`, {
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email,password})
+  });
+  const data = await res.json();
+  document.getElementById('login-msg').textContent = data.error ? `Error: ${data.error}` : 'Logged in';
+  if(data.token) localStorage.setItem('token', data.token);
+  loadCourses();
+});
+
+async function loadCourses(){
+  const res = await fetch(`${apiBase}/courses`);
+  const courses = await res.json();
+  const el = document.getElementById('courses-list');
+  el.innerHTML = '';
+  (courses||[]).forEach(c=>{
+    const card = document.createElement('div');
+    card.className = 'course-card';
+    card.innerHTML = `<h4>${escapeHtml(c.title)}</h4><div class="muted">${escapeHtml(c.description||'No description')}</div>`;
+    el.appendChild(card);
+  });
+}
+
+function escapeHtml(s){ if(!s) return ''; return s.replace(/[&<>"']/g, (m)=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m])) }
+
+// initial
+loadCourses();

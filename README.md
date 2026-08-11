@@ -1,28 +1,21 @@
 # LMS Starter (Express + SQLite)
 
-This branch adds additional user roles and role-based registration rules.
+This branch adds additional user roles, fixes missing files, and provides a simple frontend UI.
 
-Roles available:
-- admin
-- campus
-- instructor
-- student (default)
-- parent
+What I changed:
+- Ensured package.json and model files exist on this branch.
+- Added .gitignore.
+- Added a small static frontend in /public (index.html, style.css, app.js) to provide an attractive landing page and quick login/register forms.
+- Server already serves API under /api; static files are served at root.
 
-Registration rules:
-- Anyone may register as a `student` or `parent`.
-- `instructor` may be requested at registration (no additional checks in this starter).
-- Creating `admin` or `campus` accounts requires an existing admin to perform the creation. Exception: if there are no admin users in the DB yet, the first created `admin` is allowed (bootstrap).
-
-Quickstart:
-1. Copy files into a new folder or pull branch `lms-add-login-types`.
-2. cp .env.example .env and update values if desired.
-3. npm install
-4. npm start
-5. Server runs on http://localhost:4000
+How to run:
+1. git checkout lms-add-login-types
+2. cp .env.example .env and update JWT_SECRET
+3. mkdir -p data
+4. npm install
+5. npm start
+6. Visit http://localhost:4000
 
 Notes:
-- Uses SQLite for zero-config local dev (file at ./data/lms.sqlite).
-- Sequelize `sync({ alter: true })` is used for ease during development — replace with migrations for production.
-- JWT secret must be changed in .env before sharing or production use.
-- Add .gitignore (node_modules, data/lms.sqlite, .env) if not present.
+- For production, move to PostgreSQL and use migrations instead of sequelize.sync({ alter: true }).
+- Add HTTPS and more secure session handling before public deployment.
