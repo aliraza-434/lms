@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KN Softnic LMS</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">KN Softnic LMS</h1>
+      <nav>
+        <span id="user-info" class="muted"></span>
+        <button id="btn-show-login" class="btn">Login</button>
+        <button id="btn-show-register" class="btn btn-ghost">Register</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="hero" class="hero">
+      <h2>Train your team. Build skills. Ship faster.</h2>
+      <p>Create courses, enroll students, track progress and issue certificates.</p>
+    </section>
+
+    <section id="forms" class="forms">
+      <div id="login-form" class="card hidden">
+        <h3>Login</h3>
+        <input id="login-email" placeholder="Email" />
+        <input id="login-password" type="password" placeholder="Password" />
+        <button id="login-submit" class="btn">Login</button>
+        <div id="login-msg" class="muted"></div>
+      </div>
+
+      <div id="register-form" class="card hidden">
+        <h3>Register</h3>
+        <input id="reg-name" placeholder="Full name" />
+        <input id="reg-email" placeholder="Email" />
+        <input id="reg-password" type="password" placeholder="Password" />
+        <select id="reg-role">
+          <option value="student">Student</option>
+          <option value="parent">Parent</option>
+          <option value="instructor">Instructor</option>
+        </select>
+        <button id="reg-submit" class="btn">Register</button>
+        <div id="reg-msg" class="muted"></div>
+      </div>
+    </section>
+
+    <section id="courses" class="courses">
+      <h3>Courses</h3>
+      <div id="courses-list" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; KN Softnic 2026</small>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
